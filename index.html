@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>织否 · Why Knot? | AI 长对话阅读工作台</title>
+  <meta name="description" content="织否是一款受蜘蛛网启发的 AI 长对话阅读工作台。把备注和追问留在原句旁，连起不同对话里的线索，回看一个想法是怎样形成的。">
+  <link rel="stylesheet" href="./home.css">
+  <link rel="icon" type="image/svg+xml" href="./app/favicon.svg">
+  <script src="./app/brand.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="silk" viewBox="0 0 32 32">
+        <path d="M16 1 29 8 29 24 16 31 3 24 3 8ZM16 1V31M3 8 29 24M3 24 29 8M16 6Q18 10 25 11Q22 16 25 21Q19 22 16 26Q13 22 7 21Q10 16 7 11Q14 10 16 6ZM16 11Q17 13 20 13.5Q19 16 20 18.5Q17 19 16 21Q15 19 12 18.5Q13 16 12 13.5Q15 13 16 11Z"/>
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M6 3H18V21L12 16L6 21Z"/></symbol>
+      <symbol id="pencil" viewBox="0 0 24 24"><path d="M15 5L19 9M3 21L4 16L17 3Q18 2 19 3L21 5Q22 6 21 7L8 20Z"/></symbol>
+      <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 7.5V16.5M6 16Q6 12 12 12Q18 12 18 8.5"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4V19Q7 18 12 21Q17 18 22 19V4Q16 3 12 6V21"/></symbol>
+    </defs>
+  </svg>
+  <header class="frame">
+    <a class="brand" href="#top" aria-label="织否 Why Knot? 首页">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M9,14Q58,39 110,6Q84,55 113,111Q55,88 5,114Q29,65 9,14Z M35.68,23.27Q63,49 36.77,102.59 M70.91,22.7Q71,33 74,50Q60,69 71.18,100.69 M17.04,44.42Q39,35 74,50Q84,49 100.2,31.95 M17.03,75.48C32,54 56,63 74,50Q82.5,62 98.34,65.19 M5,114Q48,75 103.25,87.79" stroke="currentColor" stroke-width="3.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="50" r="6.2" fill="currentColor" stroke="none"/></svg><img draggable="false" src="./app/wordmark.svg" width="380" height="228" alt="Why Knot?">
+    </a>
+    <nav aria-label="项目导航">
+      <a class="nav-link" href="#idea">设计思路</a>
+      <a class="nav-link" href="#study">阅读实验</a>
+      <a class="nav-link" href="#start">本机使用</a>
+      <a class="download" href="./WhyKnot-source.zip" download><svg aria-hidden="true"><use href="#download"/></svg>下载源码</a>
+    </nav>
+  </header>
+  <main>
+    <section class="frame intro" aria-labelledby="title">
+      <div class="lede">
+        <p class="eyebrow">AI 长对话阅读工作台</p>
+        <h1 id="title">划下一句话，<br>接着往下想。</h1>
+        <p class="description">读到一半，突然想到一个好问题。现在追问，还是先把这段读完？织否让你把问题留在原句旁，等想继续时，再从这里展开几条支线。</p>
+        <div class="actions">
+          <a class="primary" href="./app/?demo=1">打开交互示例 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#start">在本机使用 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <p class="hint">无需登录。示例中的改动会在刷新后重置。</p>
+      </div>
+      <figure class="example">
+        <div class="map" role="radiogroup" aria-label="选择摘录状态" aria-describedby="hint">
+          <svg class="web" aria-hidden="true" viewBox="0 0 580 520" preserveAspectRatio="none">
+            <g transform="translate(290 253)">
+              <path d="M0 0 -281 -45M0 0 -192 -155M0 0 -76 -239M0 0 55 -229M0 0 184 -136M0 0 278 -68M0 0 263 73M0 0 182 194M0 0 42 246M0 0 -72 196M0 0 -184 181M0 0 -251 82"/>
+              <g id="thread">
+                <path d="M-281 -45 Q-217 -84 -192 -155 Q-116 -172 -76 -239 Q-13 -204 55 -229 Q102 -154 184 -136 Q212 -88 278 -68 Q245 6 263 73 Q197 116 182 194 Q101 185 42 246 Q-6 197 -72 196 Q-121 174 -184 181 Q-198 119 -251 82 Q-236 16 -281 -45Z"/>
+              </g>
+              <use href="#thread" transform="scale(.84)"/>
+              <use href="#thread" transform="scale(.68)"/>
+              <use href="#thread" transform="scale(.52)"/>
+              <use href="#thread" transform="scale(.36)"/>
+              <g class="joints">
+                <circle cx="-76" cy="-239" r="3"/><circle cx="37.4" cy="-155.7" r="3"/>
+                <circle cx="263" cy="73" r="3"/><circle cx="153" cy="163" r="3"/>
+                <circle cx="-154.6" cy="152" r="3"/><circle cx="-236" cy="-38" r="3"/>
+              </g>
+              <path class="links" d="M-192 -155 Q-109 -111 0 0 Q114 -100 184 -136 M0 0 Q-53 89 -72 196"/>
+            </g>
+          </svg>
+          <input class="choice" type="radio" name="stage" id="plain">
+          <label for="plain" class="plain"><svg aria-hidden="true"><use href="#pin"/></svg>仅划线</label>
+          <input class="choice" type="radio" name="stage" id="noted" checked>
+          <label for="noted" class="noted"><svg aria-hidden="true"><use href="#pencil"/></svg>有备注</label>
+          <input class="choice" type="radio" name="stage" id="asked">
+          <label for="asked" class="asked"><svg aria-hidden="true"><use href="#branch"/></svg>已追问</label>
+          <div class="excerpt" aria-live="polite" aria-atomic="true">
+            <div class="caption"><svg aria-hidden="true"><use href="#book"/></svg>长对话中的灵感</div>
+            <blockquote><mark>有时，消失的是那一刻的联想。</mark></blockquote>
+            <div class="detail plain"><b>仅划线</b><p>原句留在阅读区。点侧边的摘录，随时能回到这一段。</p></div>
+            <div class="detail noted"><b>我的备注</b><p>就像在书页边画了星号，再翻开时却忘了自己为什么停在这里。</p></div>
+            <div class="detail asked"><b>我的追问</b><p>如果给那颗星号写一句备注，明天我还能想起今天的思路吗？</p></div>
+          </div>
+        </div>
+        <figcaption id="hint">点选彩色节点，看看同一句话的三种状态</figcaption>
+      </figure>
+    </section>
+    <section class="frame story" id="idea" aria-labelledby="idea-title">
+      <div class="story-heading">
+        <div>
+          <p class="eyebrow">设计思路</p>
+          <h2 id="idea-title">一个问题，怎样长成一张网？</h2>
+        </div>
+        <p>织否借用了蜘蛛网的结构。每段独立对话都是一张网，摘录是网上的点，追问从原句向外延伸。你在哪个方向问得多，网就往哪里长。</p>
+      </div>
+      <figure class="path">
+        <a href="./docs/reading-path.svg" target="_blank" rel="noopener" aria-label="在新标签页查看完整的追问示意图">
+          <img src="./docs/reading-path.svg" alt="从机器人指向一支笔的原文，展开声音确认和实验设计两条追问，再连接到另一张网中的无障碍设计摘录。">
+        </a>
+        <figcaption>点图放大，沿着连线看一个想法的来路</figcaption>
+      </figure>
+      <div class="steps">
+        <div><h3><svg aria-hidden="true"><use href="#pencil"/></svg>把联想留在原句旁</h3>
+          <p>读到机器人用手势确认要递哪支笔，你突然想到「看不见手势的人怎么办？」先写下这句备注，接着读。悬停在页边的摘录上，就能看到当时的想法。</p></div>
+        <div><h3><svg aria-hidden="true"><use href="#branch"/></svg>从同一句话分头追问</h3>
+          <p>一条支线探索声音提示，另一条设计对照实验。两条追问可以同时发送，也可以先存草稿。回到主线，接着读刚才那一段。</p></div>
+        <div><h3><svg aria-hidden="true"><use href="#silk"/></svg>连起两次对话</h3>
+          <p>几天后，读到一段无障碍设计资料，你可以把它和当初的疑问连起来。AI 也可以建议关联，由你核对两边的原文并决定是否保留。</p></div>
+      </div>
+    </section>
+    <section class="frame install study" id="study" aria-labelledby="study-title">
+      <div>
+        <p class="eyebrow">阅读实验</p>
+        <h2 id="study-title">明天，你还记得<br>当时为什么这样想吗？</h2>
+      </div>
+      <div class="study-copy">
+        <p>合上笔记。第二天，试着从结论往回讲两步。哪句话改变了你的判断？当时还想到了什么？再打开笔记，看看要花多久才能找到那句原文。</p>
+        <p>织否是一个研究原型。我们想用同样的任务比较线性笔记和网状阅读，看看哪种方式更有助于找回思路。源码包里的《实验手册》提供了两组短文和评分方法。</p>
+        <p>实验可以离线完成。织否不会自动收集结果。你可以只导出划线、备注、追问和关联的数量，自己决定是否分享。</p>
+      </div>
+    </section>
+    <section class="frame install" id="start" aria-labelledby="install-title">
+      <div>
+        <p class="eyebrow">本机使用</p>
+        <h2 id="install-title">带上自己的问题来读</h2>
+        <p>粘贴长文就能开始阅读。对话、备注和手动摆放的节点都保存在当前浏览器里。想带到别处，可以导出一条支线或整张网的 Markdown。</p>
+      </div>
+      <ol>
+        <li><h3>准备运行环境</h3>
+          <p>安装 <a href="https://nodejs.org/" rel="noopener noreferrer" target="_blank">Node.js 24</a>，<a href="./WhyKnot-source.zip" download>下载织否源码</a>并解压。</p>
+        </li>
+        <li><h3>启动本机工作台</h3>
+          <p>在包含 <code>start.mjs</code> 的文件夹打开终端，运行 <code>node start.mjs</code>。保持终端开启，访问 <a href="http://127.0.0.1:8743/" rel="noopener noreferrer" target="_blank">http://127.0.0.1:8743/</a>。</p>
+        </li>
+        <li><h3>按需连接自己的模型</h3>
+          <p>离线阅读无需账号。在线提问前，打开「模型设置」，选择适合自己的方式。</p>
+          <dl class="services">
+            <dt>ChatGPT</dt><dd>通过 OpenAI 登录并授权，使用本人订阅额度。可用性取决于账号和工作区权限。</dd>
+            <dt>DeepSeek</dt><dd>填写自己的 API Key，按 API 用量独立计费。</dd>
+            <dt>WorkBuddy</dt><dd>手动复制问题、粘贴回答，或用 Markdown 接续。暂未接入账号登录。</dd>
+          </dl>
+          <p class="privacy">发送问题会附上已添加的资料和部分历史对话。切换账号不会清除本机记录。</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer class="frame"><span>「织否」谐音「知否」，<i lang="en">Why Knot?</i> 谐音 <i lang="en">Why not?</i></span><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>

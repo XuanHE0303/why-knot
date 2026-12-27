@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 124 124">
+<style>svg{color:#111}@media(prefers-color-scheme:dark){svg{color:#fff}}</style>
+<path d="M9,14Q58,39 110,6Q84,55 113,111Q55,88 5,114Q29,65 9,14Z M35.68,23.27Q63,49 36.77,102.59 M70.91,22.7Q71,33 74,50Q60,69 71.18,100.69 M17.04,44.42Q39,35 74,50Q84,49 100.2,31.95 M17.03,75.48C32,54 56,63 74,50Q82.5,62 98.34,65.19 M5,114Q48,75 103.25,87.79" stroke="currentColor" stroke-width="6.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="50" r="9" fill="currentColor" stroke="none"/>
+</svg>
