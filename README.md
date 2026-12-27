@@ -4,7 +4,9 @@
 
 **一款受蜘蛛网启发的 AI 长对话阅读工作台。**
 
-[下载源码 ZIP](https://github.com/SU0122BING/why-knot/archive/refs/heads/main.zip) · [English](README.en.md) · [使用说明](app/使用说明.md) · [实验手册](docs/实验手册.md) · [架构与数据流](docs/架构.md)
+[项目主页](https://xuanhe0303.github.io/why-knot/) · [在线体验](https://xuanhe0303.github.io/why-knot/app/?demo=1) · [下载源码 ZIP](https://github.com/XuanHE0303/why-knot/archive/refs/heads/main.zip)
+
+[English](README.en.md) · [使用说明](app/使用说明.md) · [实验手册](docs/实验手册.md) · [架构与数据流](docs/架构.md)
 
 > 读到一半，突然想到一个好问题。现在追问，还是先把这段读完？
 

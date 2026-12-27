@@ -4,7 +4,9 @@
 
 **A reading workspace for long AI conversations, inspired by a spiderweb.**
 
-[Download ZIP](https://github.com/SU0122BING/why-knot/archive/refs/heads/main.zip) · [中文](README.md) · [User guide in Chinese](app/使用说明.md) · [Research protocol in Chinese](docs/实验手册.md)
+[Project homepage](https://xuanhe0303.github.io/why-knot/) · [Try the demo](https://xuanhe0303.github.io/why-knot/app/?demo=1) · [Download ZIP](https://github.com/XuanHE0303/why-knot/archive/refs/heads/main.zip)
+
+[中文](README.md) · [User guide in Chinese](app/使用说明.md) · [Research protocol in Chinese](docs/实验手册.md)
 
 > Halfway through an answer, you think of a good question. Ask it now or finish reading?
 
